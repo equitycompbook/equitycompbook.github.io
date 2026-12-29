@@ -148,7 +148,33 @@
 		    <h2 class="section-heading text-center mb-3" style="color:#fff;font-size:2.4rem;">What Is Your RSU Grant Actually Worth?</h2>
 		    <div class="section-intro single-col-max mx-auto text-center mb-4" style="color:#d7e3f2;font-size:1.15rem;">Try the free RSU Offer Calculator: enter your grant and see year-by-year values if the stock halves, stays flat, or doubles — including scenarios like an early Instagram employee, Dropbox employee #250, an acqui-hire, and a company that fails.</div>
 		    <div class="text-center mb-4"><a class="btn btn-primary btn-lg" href="rsu-calculator.html" style="font-size:1.25rem;padding:.8rem 2rem;">Open the RSU Calculator</a></div>
-		    <iframe src="rsu-calculator.html" title="RSU Offer Calculator" loading="lazy" style="width:100%;height:1150px;border:0;border-radius:12px;background:#fff;box-shadow:0 12px 40px rgba(0,0,0,.35);"></iframe>
+		    <iframe id="rsu-calculator-frame" src="rsu-calculator.html" title="RSU Offer Calculator" loading="lazy" scrolling="no" style="width:100%;height:1150px;border:0;border-radius:12px;background:#fff;box-shadow:0 12px 40px rgba(0,0,0,.35);overflow:hidden;"></iframe>
+		    <script>
+		    (function () {
+		      var frame = document.getElementById('rsu-calculator-frame');
+		      function resize() {
+		        try {
+		          var doc = frame.contentDocument;
+		          if (!doc || !doc.body) return;
+		          var h = Math.max(doc.body.scrollHeight, doc.documentElement.scrollHeight);
+		          if (h > 0) frame.style.height = h + 'px';
+		        } catch (e) { /* same-origin; ignore transient errors */ }
+		      }
+		      frame.addEventListener('load', function () {
+		        resize();
+		        try {
+		          var doc = frame.contentDocument;
+		          if (doc && doc.body && window.ResizeObserver) {
+		            new ResizeObserver(resize).observe(doc.body);
+		          }
+		          if (doc) doc.addEventListener('click', function () { setTimeout(resize, 50); });
+		        } catch (e) {}
+		        setTimeout(resize, 300);
+		        setTimeout(resize, 1000);
+		      });
+		      window.addEventListener('resize', resize);
+		    })();
+		    </script>
 	    </div>
     </section><!--//calculator-section-->
 
