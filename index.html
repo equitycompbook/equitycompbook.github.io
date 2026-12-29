@@ -181,7 +181,37 @@
     <section id="worksheets-section" class="worksheets-section py-5">
 	    <div class="container py-3">
 		    <h2 class="section-heading text-center mb-3">Free Worksheets From the Book</h2>
-		    <div class="section-intro single-col-max mx-auto text-center mb-5">Google Sheets you can copy and make your own — the same worksheets that accompany <em>Equity Compensation for Tech Employees</em>.</div>
+		    <div class="section-intro single-col-max mx-auto text-center mb-4">Google Sheets you can copy and make your own — the same worksheets that accompany <em>Equity Compensation for Tech Employees</em>.</div>
+		    <form name="worksheets" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="worksheets-form" class="mx-auto mb-5" style="max-width:560px;">
+		      <input type="hidden" name="form-name" value="worksheets" />
+		      <p class="d-none"><label>Don't fill this out: <input name="bot-field" /></label></p>
+		      <label for="worksheets-email" class="form-label fw-semibold">Send me the free worksheets</label>
+		      <div class="input-group">
+		        <input type="email" class="form-control" id="worksheets-email" name="email" placeholder="you@example.com" required autocomplete="email" />
+		        <button class="btn btn-primary" type="submit">Send me the worksheets</button>
+		      </div>
+		      <div class="form-text">All four worksheets, plus occasional equity-comp notes. No spam, unsubscribe anytime.</div>
+		      <div id="worksheets-success" class="alert alert-success mt-3 d-none" role="status">You're in — the worksheet links are right below, and we'll email them to you as well.</div>
+		      <div id="worksheets-error" class="alert alert-warning mt-3 d-none" role="alert">That didn't go through — the worksheet links below still work, or try again in a moment.</div>
+		    </form>
+		    <script>
+		    (function () {
+		      var form = document.getElementById('worksheets-form');
+		      form.addEventListener('submit', function (e) {
+		        e.preventDefault();
+		        var data = new URLSearchParams(new FormData(form)).toString();
+		        fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: data })
+		          .then(function (r) {
+		            if (!r.ok) throw new Error(r.status);
+		            document.getElementById('worksheets-success').classList.remove('d-none');
+		            form.querySelector('button[type=submit]').disabled = true;
+		          })
+		          .catch(function () {
+		            document.getElementById('worksheets-error').classList.remove('d-none');
+		          });
+		      });
+		    })();
+		    </script>
 		    <div class="row text-center">
 			    <div class="item col-12 col-md-6 col-lg-3 mb-4"><div class="item-inner p-3 p-lg-4">
 				    <h3 class="item-heading">Net Worth Worksheet</h3>

@@ -607,6 +607,31 @@
         </p>
       </section>
 
+      <!-- Email capture -->
+      <section class="block" aria-labelledby="worksheets-h">
+        <h2 id="worksheets-h">Send me the free worksheets</h2>
+        <p class="lede">The four Google Sheets from the book — net worth, cash flow, selling approach, and the equity offer example — plus occasional equity-comp notes. No spam.</p>
+        <form name="worksheets" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="worksheets-form" style="display:flex;gap:.5rem;flex-wrap:wrap;max-width:560px;">
+          <input type="hidden" name="form-name" value="worksheets" />
+          <p style="display:none;"><label>Don't fill this out: <input name="bot-field" /></label></p>
+          <input type="email" name="email" required autocomplete="email" placeholder="you@example.com" aria-label="Email address" style="flex:1 1 240px;padding:.65rem .8rem;border:1px solid #c9d2dd;border-radius:8px;font:inherit;" />
+          <button type="submit" style="padding:.65rem 1.1rem;border:0;border-radius:8px;background:#14532d;color:#fff;font:inherit;font-weight:600;cursor:pointer;">Send me the worksheets</button>
+        </form>
+        <p id="worksheets-success" style="display:none;color:#14532d;font-weight:600;">You're in — check your inbox for the worksheet links.</p>
+        <p id="worksheets-error" style="display:none;color:#92400e;font-weight:600;">That didn't go through — try again in a moment.</p>
+        <script>
+        (function () {
+          var form = document.getElementById('worksheets-form');
+          form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() })
+              .then(function (r) { if (!r.ok) throw new Error(r.status); document.getElementById('worksheets-success').style.display = 'block'; form.querySelector('button').disabled = true; })
+              .catch(function () { document.getElementById('worksheets-error').style.display = 'block'; });
+          });
+        })();
+        </script>
+      </section>
+
       <!-- Guide -->
       <section class="block" aria-labelledby="guide-h">
         <h2 id="guide-h">Three things the offer letter doesn't say</h2>
