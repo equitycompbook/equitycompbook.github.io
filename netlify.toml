@@ -1,0 +1,5 @@
+# Static site: no Jekyll build needed. The homepage and calculator are
+# plain HTML with prebuilt CSS in assets/, so publish them as-is.
+[build]
+  command = "mkdir -p _site && cp -R index.html rsu-calculator.html assets favicon.ico favicon.png cashflow.pdf networth.pdf _site/"
+  publish = "_site"
