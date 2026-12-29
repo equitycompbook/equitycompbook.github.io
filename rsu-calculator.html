@@ -592,13 +592,15 @@
       <section class="block" aria-labelledby="presets-h">
         <h2 id="presets-h">Six ways this can go</h2>
         <p class="lede">
-          The same calculator, six very different stories. Tap one to load it above and see the
-          year-by-year math — then change the numbers to match your own offer.
+          Five of these come straight from the case studies in Chapter 6 of <em>Equity Compensation
+          for Tech Employees</em> — plus the outcome nobody puts in the offer letter. Tap one to
+          load it above, then change the numbers to match your own offer.
         </p>
         <div class="preset-grid" id="preset-grid"></div>
         <p class="fineprint">
-          <strong>Illustrative only.</strong> These are made-up, round-number examples inspired by
-          well-known company outcomes — not any real person's grant, pay, or return, and not a
+          <strong>Illustrative only.</strong> The stories and figures cited are from the book; the grant sizes and
+          multiples loaded into the calculator are round-number illustrations inspired by those
+          outcomes — not any real person's grant, pay, or return, and not a
           claim about what employees at those companies actually received. Private-company equity
           is also typically options rather than RSUs, is illiquid until an exit, and gets diluted
           by later funding rounds; the model above ignores all of that to keep the comparison clean.
@@ -675,58 +677,58 @@
 
         var PRESETS = [
           {
-            id: "instagram",
+            id: "facebook",
             tag: "Breakout success",
             tagClass: "",
-            name: "Instagram early employee",
-            story: "A small grant on paper at a tiny startup — then the company explodes and is acquired before most of it has even vested. The outcome swamps the grant size.",
+            name: "Facebook employee #1,000",
+            story: "From the book's case studies: joining a proven company at employee 1,000 still beat founding a riskier startup \u2014 Dustin Moskovitz's benchmark, quoted in Chapter 6, put that outcome around $20M.",
             grant: 200000, years: 4, year1: 25, tax: 40, mult: 20,
             short: "Breakout"
           },
           {
             id: "dropbox",
-            tag: "Solid IPO",
+            tag: "Solid outcome",
             tagClass: "",
-            name: "Dropbox employee #250",
-            story: "Joins a few hundred people in, rides years of growth to a real IPO. The stock ends up worth a few times the grant price — life-changing, not lottery-ticket.",
+            name: "Dropbox employee #100",
+            story: "The book's other Moskovitz benchmark: an experienced engineer joining Dropbox around employee 100, with roughly 10 basis points, had about $10M of upside locked in a couple of years later.",
             grant: 400000, years: 4, year1: 25, tax: 40, mult: 3,
-            short: "Solid IPO"
+            short: "Solid outcome"
           },
           {
-            id: "preipo",
-            tag: "Late stage",
-            tagClass: "mid",
-            name: "Late-stage pre-IPO joiner",
-            story: "The biggest headline number of the six — but most of the growth already happened before you arrived, and a lockup plus a post-IPO dip can eat what's left.",
-            grant: 800000, years: 4, year1: 25, tax: 42, mult: 1.1,
-            short: "Pre-IPO"
+            id: "instagram",
+            tag: "Cautionary tale",
+            tagClass: "down",
+            name: "Instagram employee",
+            story: "The book's warning label: Instagram sold for $1B, but with only 13 employees and little vested, most employees' options were cancelled and vesting restarted at Facebook. Founders got over 500\u00d7 what all employees combined did.",
+            grant: 300000, years: 4, year1: 25, tax: 40, mult: 0.1,
+            short: "Instagram"
           },
           {
-            id: "acquihire",
-            tag: "Soft landing",
+            id: "tumblr",
+            tag: "Acquisition",
             tagClass: "mid",
-            name: "Acqui-hire",
-            story: "The company sells for its team, not its product. Unvested equity is often cancelled or swapped for a retention package — you keep a fraction of the paper value.",
-            grant: 350000, years: 4, year1: 25, tax: 38, mult: 0.4,
-            short: "Acqui-hire"
+            name: "Tumblr employee",
+            story: "Chapter 6 again: Yahoo bought Tumblr for $1.1B; the first ten employees averaged $6.2M, but all 178 employees together got $66M \u2014 about $371k each. Where you sit in the cap table is everything.",
+            grant: 350000, years: 4, year1: 25, tax: 38, mult: 1.0,
+            short: "Tumblr"
+          },
+          {
+            id: "slack",
+            tag: "Direct listing + acquisition",
+            tagClass: "",
+            name: "Slack employee",
+            story: "Slack's rare path from the book: a direct listing (employees could sell right away, no lockup), then a Salesforce acquisition at about $46 a share a year later.",
+            grant: 500000, years: 4, year1: 25, tax: 42, mult: 1.8,
+            short: "Slack"
           },
           {
             id: "fails",
             tag: "Failure",
             tagClass: "down",
             name: "Early employee, company fails",
-            story: "Four years of work, a grant that looked great in the offer letter — and shares you could never sell, now worth roughly nothing. This is the base rate for startups.",
+            story: "Four years of work, a grant that looked great in the offer letter \u2014 and shares you could never sell, now worth roughly nothing. This is the base rate for startups.",
             grant: 300000, years: 4, year1: 25, tax: 35, mult: 0.05,
             short: "Failure"
-          },
-          {
-            id: "bigtech",
-            tag: "Steady state",
-            tagClass: "",
-            name: "Big-tech refresher",
-            story: "No exit required: shares vest into a public market you can sell the same week, and refreshers keep the income going. Boring, liquid, and very hard to beat.",
-            grant: 600000, years: 4, year1: 25, tax: 42, mult: 1.4,
-            short: "Refresher"
           }
         ];
 
