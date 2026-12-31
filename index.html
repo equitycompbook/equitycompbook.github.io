@@ -24,16 +24,21 @@
     <!-- Plausible Analytics -->
     <script defer data-domain="equitycompbook.com" src="https://plausible.io/js/plausible.js"></script>
 
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-72670807-2">
-    </script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'UA-72670807-2');
-    </script>
+<!-- GA4 (equitycompbook.com): Measurement ID G-N8X6EVLXF0, deployed Dec 31, 2026. -->
+<script>
+window.GA4_MEASUREMENT_ID = "G-N8X6EVLXF0";
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+window.trackEvent = function(name, params){ gtag("event", name, params||{}); };
+{
+  var s=document.createElement("script"); s.async=true;
+  s.src="https://www.googletagmanager.com/gtag/js?id="+window.GA4_MEASUREMENT_ID;
+  document.head.appendChild(s);
+  gtag("js", new Date());
+  gtag("config", window.GA4_MEASUREMENT_ID);
+}
+</script>
+<!-- /GA4 -->
 </head>
 
 <body>
@@ -470,7 +475,7 @@
 
 	    </div>
 
-    </footer>
+     We use Google Analytics to understand how the site is used; it sets cookies, and we do not send it your name or email address.</footer>
 
     <!-- Javascript -->
     <script src="assets/plugins/jquery-3.4.1.min.js"></script>
@@ -481,6 +486,33 @@
 
     <script src="assets/js/main.js"></script>
 
+
+<script>
+/* GA4 event hooks (deployed Dec 31, 2026). */
+(function(){
+  function onSuccess(id, fn){
+    var el=document.getElementById(id); if(!el) return;
+    new MutationObserver(function(){
+      if(el.style.display!=="none" && !el.classList.contains("d-none") && !el.dataset.ga4fired){
+        el.dataset.ga4fired="1"; fn();
+      }
+    }).observe(el,{attributes:true,attributeFilter:["style","class"]});
+  }
+  document.querySelectorAll('a[href*="gumroad.com"]').forEach(function(a){
+    a.addEventListener("click",function(){ trackEvent("gumroad_click",{link_url:a.href,link_text:(a.textContent||"").trim().slice(0,80)}); });
+  });
+  window.__ga4OnSuccess = onSuccess;
+})();
+</script>
+
+<script>
+(function(){
+  __ga4OnSuccess("worksheets-success",function(){ trackEvent("worksheets_submit",{form_name:"worksheets",source:"homepage"}); });
+  document.querySelectorAll('a[href*="rsu-calculator"]').forEach(function(a){
+    a.addEventListener("click",function(){ trackEvent("calculator_use",{calculator:"rsu_offer",action:"open"}); });
+  });
+})();
+</script>
 </body>
 </html>
 

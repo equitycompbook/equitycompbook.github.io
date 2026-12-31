@@ -447,7 +447,23 @@
         outline-offset: 2px;
       }
     </style>
-  </head>
+  
+<!-- GA4 (equitycompbook.com): Measurement ID G-N8X6EVLXF0, deployed Dec 31, 2026. -->
+<script>
+window.GA4_MEASUREMENT_ID = "G-N8X6EVLXF0";
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+window.trackEvent = function(name, params){ gtag("event", name, params||{}); };
+{
+  var s=document.createElement("script"); s.async=true;
+  s.src="https://www.googletagmanager.com/gtag/js?id="+window.GA4_MEASUREMENT_ID;
+  document.head.appendChild(s);
+  gtag("js", new Date());
+  gtag("config", window.GA4_MEASUREMENT_ID);
+}
+</script>
+<!-- /GA4 -->
+</head>
   <body>
     <main class="wrap">
       <header class="hero">
@@ -693,7 +709,7 @@
           of the grant price at every vest. Your actual outcome will differ. Talk to a tax
           professional about your own situation.
         </p>
-      </footer>
+       We use Google Analytics to understand how the site is used; it sets cookies, and we do not send it your name or email address.</footer>
     </main>
 
     <script>
@@ -1048,5 +1064,33 @@
         render();
       })();
     </script>
-  </body>
+  
+<script>
+/* GA4 event hooks (deployed Dec 31, 2026). */
+(function(){
+  function onSuccess(id, fn){
+    var el=document.getElementById(id); if(!el) return;
+    new MutationObserver(function(){
+      if(el.style.display!=="none" && !el.classList.contains("d-none") && !el.dataset.ga4fired){
+        el.dataset.ga4fired="1"; fn();
+      }
+    }).observe(el,{attributes:true,attributeFilter:["style","class"]});
+  }
+  document.querySelectorAll('a[href*="gumroad.com"]').forEach(function(a){
+    a.addEventListener("click",function(){ trackEvent("gumroad_click",{link_url:a.href,link_text:(a.textContent||"").trim().slice(0,80)}); });
+  });
+  window.__ga4OnSuccess = onSuccess;
+})();
+</script>
+
+<script>
+(function(){
+  __ga4OnSuccess("worksheets-success",function(){ trackEvent("worksheets_submit",{form_name:"worksheets",source:"rsu_calculator"}); });
+  var used=false, inputs=document.querySelector(".inputs");
+  if(inputs) inputs.addEventListener("input",function(){
+    if(!used){used=true; trackEvent("calculator_use",{calculator:"rsu_offer",action:"input"});}
+  });
+})();
+</script>
+</body>
 </html>
